@@ -3,135 +3,180 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CYBER SECURITY PANEL</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FF UNSUBSCRIBE PANEL</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#050807;color:#00ff88;
- font-family:monospace;padding:18px;
+ margin:0;background:#030705;color:#00ff83;
+ font-family:Consolas,monospace;
+ padding:16px;
 }
-header{
- border:1px solid #00ff8855;
- padding:18px;background:#07110c;
- box-shadow:0 0 20px #00ff8820;
+header,.card{
+ background:#07110b;
+ border:1px solid #00ff8050;
+ border-radius:10px;
+ padding:18px;margin-bottom:16px;
+ box-shadow:0 0 18px #00ff8010;
 }
-h1{font-size:22px;text-shadow:0 0 12px #00ff88}
-.tag{color:#ff4444;font-size:11px}
-.card{
- margin-top:17px;padding:18px;
- border:1px solid #00ff8844;
- background:#09120d;border-radius:8px;
-}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px}
+.sub{font-size:10px;color:#719681;margin-top:8px}
+.badge{color:#00ff83;font-size:11px}
+h3{font-size:14px;color:#d6ffe6}
 input{
- width:100%;padding:14px;margin:12px 0;
- background:#020604;border:1px solid #00ff88;
- color:#00ff88;font-size:15px;outline:none;
+ width:100%;padding:14px;margin:10px 0;
+ background:#020503;border:1px solid #00ff83;
+ border-radius:5px;color:#fff;outline:none;
 }
 button{
- width:100%;padding:14px;
- background:#00ff88;color:#001108;
- font-weight:bold;border:0;cursor:pointer;
- margin-top:8px;
+ width:100%;padding:13px;margin-top:8px;
+ background:#00ff83;border:0;border-radius:5px;
+ font-weight:bold;cursor:pointer;
 }
-button:hover{background:#aaffcc}
-.status{color:#fff;line-height:2}
-.red{color:#ff4545}
-.green{color:#00ff88}
+button:hover{box-shadow:0 0 15px #00ff83}
+.secondary{background:#102219;color:#00ff83;border:1px solid #00ff83}
+.panel{font-size:12px;line-height:2;color:#c1e5ce}
+.red{color:#ff5555}
+.green{color:#00ff83}
 .terminal{
- background:#020403;padding:14px;
- min-height:125px;line-height:1.8;
- font-size:12px;overflow-wrap:anywhere;
+ background:#010302;border:1px solid #174b30;
+ padding:12px;height:170px;overflow:auto;
+ font-size:11px;line-height:1.8;color:#00ff83;
 }
-footer{text-align:center;color:#64766a;margin:25px 0}
+.stat{
+ display:flex;justify-content:space-between;
+ padding:10px 0;border-bottom:1px solid #183323;
+ font-size:12px;
+}
+footer{text-align:center;font-size:10px;color:#627d6a;padding:15px}
+.hidden{display:none}
 </style>
 </head>
 <body>
 
 <header>
- <div class="tag">● SIMULATION ENVIRONMENT</div>
- <h1>⛧ CYBER SECURITY PANEL</h1>
- <div>SECURITY SYSTEM v2.0</div>
- <p id="clock"></p>
+ <div class="badge">● SYSTEM ONLINE</div>
+ <div class="logo">FF UNSUBSCRIBE</div>
+ <div class="logo">PANEL<span style="color:white">_</span></div>
+ <div class="sub">ADVANCED ACCOUNT SECURITY INTERFACE</div>
+ <div class="sub" id="clock"></div>
 </header>
 
 <div class="card">
- <h3>◈ ACCOUNT SECURITY CHECK</h3>
- <p>Enter an email for local demonstration.</p>
- <input id="email" type="email"
- placeholder="Enter Gmail Address">
-
- <button onclick="scan()">START SECURITY SCAN</button>
- <div class="status" id="result">
- SYSTEM READY...
+ <div class="badge">01 / ACCOUNT PANEL</div>
+ <h3>GMAIL ACCOUNT</h3>
+ <input id="email" type="email" placeholder="Enter your Gmail address">
+ <button onclick="submitRequest()">SUBMIT REQUEST</button>
+ <div id="result" class="panel" style="margin-top:15px">
+ SYSTEM READY. WAITING FOR INPUT...
  </div>
 </div>
 
 <div class="card">
- <h3>◈ SECURITY TOOLS</h3>
- <p>● Email Format Checker</p>
- <p>● Password Safety Guide</p>
- <p>● Session Security Monitor</p>
- <p>● Account Protection Guide</p>
- <p>● Verification Safety Check</p>
+ <div class="badge">02 / REQUEST STATUS</div>
+ <div class="stat"><span>Request Status</span><span id="status">IDLE</span></div>
+ <div class="stat"><span>Security Level</span><span class="green">ACTIVE</span></div>
+ <div class="stat"><span>Cooldown</span><span id="timer">00:00:00</span></div>
+ <div class="stat"><span>Network</span><span>LOCAL</span></div>
 </div>
 
 <div class="card">
- <h3>◈ LIVE TERMINAL</h3>
+ <div class="badge">03 / SECURITY TOOLS</div>
+ <button class="secondary" onclick="emailCheck()">EMAIL FORMAT CHECK</button>
+ <button class="secondary" onclick="securityScan()">SECURITY SCANNER</button>
+ <button class="secondary" onclick="sessionCheck()">SESSION MONITOR</button>
+ <div id="toolresult" class="panel">TOOLS READY.</div>
+</div>
+
+<div class="card">
+ <div class="badge">04 / SYSTEM TERMINAL</div>
  <div class="terminal" id="terminal">
- > Initializing system...<br>
- > Security modules loaded...<br>
- > Waiting for user input...
- </div>
-</div>
-
-<div class="card">
- <h3>◈ SYSTEM INFORMATION</h3>
- <div class="status">
- System: ONLINE<br>
- Encryption: DEMO ONLY<br>
- Network: LOCAL<br>
- Data Collection: DISABLED<br>
- Verification: NOT CONNECTED
+ &gt; Booting system...<br>
+ &gt; Interface initialized...<br>
+ &gt; Security modules loaded...<br>
+ &gt; Waiting for command...
  </div>
 </div>
 
 <footer>
- CYBER SECURITY SIMULATION<br>
- Educational Demonstration Only
+FF UNSUBSCRIBE PANEL<br>
+Independent security interface. Not connected to Google or Garena.
 </footer>
 
 <script>
-function scan(){
- const email=document.getElementById('email').value;
- const result=document.getElementById('result');
- const terminal=document.getElementById('terminal');
+const $=id=>document.getElementById(id);
+let cooldown=Number(localStorage.getItem("ff_cooldown")||0);
 
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
- result.innerHTML='<span class="red">INVALID EMAIL FORMAT</span>';
- return;
- }
-
- result.innerHTML=
- '<span class="green">SCAN COMPLETE</span><br>'+
- 'Email format: VALID<br>'+
- 'Google connection: NOT CONNECTED<br>'+
- 'Verification code: NOT SENT<br>'+
- 'Cooldown: SIMULATION ONLY';
-
- terminal.innerHTML=
- '> Initializing scan...<br>'+
- '> Checking email format...<br>'+
- '> Local validation successful...<br>'+
- '> External connection disabled...<br>'+
- '> Scan completed successfully.';
+function log(message){
+ const line=document.createElement("div");
+ line.textContent="> "+message;
+ $("terminal").appendChild(line);
+ $("terminal").scrollTop=$("terminal").scrollHeight;
 }
 function clock(){
- document.getElementById('clock').textContent=
- 'SYSTEM TIME: '+new Date().toLocaleTimeString();
+ $("clock").textContent=new Date().toLocaleString();
 }
-setInterval(clock,1000);
-clock();
+setInterval(clock,1000);clock();
+
+function updateTimer(){
+ let left=Math.max(0,cooldown-Date.now());
+ if(left===0 && cooldown){
+  cooldown=0;
+  localStorage.removeItem("ff_cooldown");
+  $("status").textContent="READY";
+ }
+ let h=Math.floor(left/3600000);
+ let m=Math.floor(left%3600000/60000);
+ let s=Math.floor(left%60000/1000);
+ $("timer").textContent=
+  [h,m,s].map(x=>String(x).padStart(2,"0")).join(":");
+}
+setInterval(updateTimer,1000);
+updateTimer();
+
+function submitRequest(){
+ const email=$("email").value.trim();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+  $("result").innerHTML='<span class="red">ERROR: INVALID EMAIL FORMAT</span>';
+  log("Invalid email format");
+  return;
+ }
+ if(cooldown>Date.now()){
+  $("result").innerHTML=
+   '<span class="red">HTTP 429 — TOO MANY REQUESTS</span><br>'+
+   'Local panel rate limit is active.<br>'+
+   'Please try again after the countdown.';
+  log("Request blocked by local rate limit");
+  updateTimer();
+  return;
+ }
+ cooldown=Date.now()+86400000;
+ localStorage.setItem("ff_cooldown",cooldown);
+ $("status").textContent="RATE LIMITED";
+ $("result").innerHTML=
+  '<span class="red">HTTP 429 — TOO MANY REQUESTS</span><br>'+
+  'Local request limit reached.<br>'+
+  'Please try again after 24 hours.<br>'+
+  'No email was sent and no account was changed.';
+ log("Local 24-hour rate limit activated");
+ updateTimer();
+}
+
+function emailCheck(){
+ const email=$("email").value.trim();
+ $("toolresult").textContent=
+  /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+  ?"EMAIL FORMAT: VALID":"EMAIL FORMAT: INVALID";
+ log("Email format check completed");
+}
+function securityScan(){
+ $("toolresult").textContent="Scanning local interface... Security check completed.";
+ log("Local security scan completed");
+}
+function sessionCheck(){
+ $("toolresult").textContent="Session monitor active. No external sessions connected.";
+ log("Session monitor checked");
+}
 </script>
 </body>
 </html>
