@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CYBER SECURITY PANEL</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#050807;color:#00ff88;
+ font-family:monospace;padding:18px;
+}
+header{
+ border:1px solid #00ff8855;
+ padding:18px;background:#07110c;
+ box-shadow:0 0 20px #00ff8820;
+}
+h1{font-size:22px;text-shadow:0 0 12px #00ff88}
+.tag{color:#ff4444;font-size:11px}
+.card{
+ margin-top:17px;padding:18px;
+ border:1px solid #00ff8844;
+ background:#09120d;border-radius:8px;
+}
+input{
+ width:100%;padding:14px;margin:12px 0;
+ background:#020604;border:1px solid #00ff88;
+ color:#00ff88;font-size:15px;outline:none;
+}
+button{
+ width:100%;padding:14px;
+ background:#00ff88;color:#001108;
+ font-weight:bold;border:0;cursor:pointer;
+ margin-top:8px;
+}
+button:hover{background:#aaffcc}
+.status{color:#fff;line-height:2}
+.red{color:#ff4545}
+.green{color:#00ff88}
+.terminal{
+ background:#020403;padding:14px;
+ min-height:125px;line-height:1.8;
+ font-size:12px;overflow-wrap:anywhere;
+}
+footer{text-align:center;color:#64766a;margin:25px 0}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="tag">● SIMULATION ENVIRONMENT</div>
+ <h1>⛧ CYBER SECURITY PANEL</h1>
+ <div>SECURITY SYSTEM v2.0</div>
+ <p id="clock"></p>
+</header>
+
+<div class="card">
+ <h3>◈ ACCOUNT SECURITY CHECK</h3>
+ <p>Enter an email for local demonstration.</p>
+ <input id="email" type="email"
+ placeholder="Enter Gmail Address">
+
+ <button onclick="scan()">START SECURITY SCAN</button>
+ <div class="status" id="result">
+ SYSTEM READY...
+ </div>
+</div>
+
+<div class="card">
+ <h3>◈ SECURITY TOOLS</h3>
+ <p>● Email Format Checker</p>
+ <p>● Password Safety Guide</p>
+ <p>● Session Security Monitor</p>
+ <p>● Account Protection Guide</p>
+ <p>● Verification Safety Check</p>
+</div>
+
+<div class="card">
+ <h3>◈ LIVE TERMINAL</h3>
+ <div class="terminal" id="terminal">
+ > Initializing system...<br>
+ > Security modules loaded...<br>
+ > Waiting for user input...
+ </div>
+</div>
+
+<div class="card">
+ <h3>◈ SYSTEM INFORMATION</h3>
+ <div class="status">
+ System: ONLINE<br>
+ Encryption: DEMO ONLY<br>
+ Network: LOCAL<br>
+ Data Collection: DISABLED<br>
+ Verification: NOT CONNECTED
+ </div>
+</div>
+
+<footer>
+ CYBER SECURITY SIMULATION<br>
+ Educational Demonstration Only
+</footer>
+
+<script>
+function scan(){
+ const email=document.getElementById('email').value;
+ const result=document.getElementById('result');
+ const terminal=document.getElementById('terminal');
+
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+ result.innerHTML='<span class="red">INVALID EMAIL FORMAT</span>';
+ return;
+ }
+
+ result.innerHTML=
+ '<span class="green">SCAN COMPLETE</span><br>'+
+ 'Email format: VALID<br>'+
+ 'Google connection: NOT CONNECTED<br>'+
+ 'Verification code: NOT SENT<br>'+
+ 'Cooldown: SIMULATION ONLY';
+
+ terminal.innerHTML=
+ '> Initializing scan...<br>'+
+ '> Checking email format...<br>'+
+ '> Local validation successful...<br>'+
+ '> External connection disabled...<br>'+
+ '> Scan completed successfully.';
+}
+function clock(){
+ document.getElementById('clock').textContent=
+ 'SYSTEM TIME: '+new Date().toLocaleTimeString();
+}
+setInterval(clock,1000);
+clock();
+</script>
+</body>
+</html>
